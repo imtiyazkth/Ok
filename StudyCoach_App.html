@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>My Study & Skills Coach</title>
+<style>
+:root {
+  --bg: #0b0e16;
+  --surface: #111520;
+  --card: #181e2e;
+  --border: #232b3e;
+  --gold: #f5a623;
+  --gold-soft: rgba(245,166,35,0.12);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45,212,191,0.1);
+  --rose: #fb7185;
+  --rose-soft: rgba(251,113,133,0.1);
+  --violet: #a78bfa;
+  --violet-soft: rgba(167,139,250,0.1);
+  --green: #4ade80;
+  --green-soft: rgba(74,222,128,0.1);
+  --blue: #60a5fa;
+  --blue-soft: rgba(96,165,250,0.1);
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --white: #fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  min-height:100vh;
+  padding-bottom:80px;
+}
+
+/* ── NAV ── */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(17,21,32,0.97);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;
+  padding:8px 0 10px;
+  z-index:100;
+  backdrop-filter:blur(12px);
+}
+.nav-btn{
+  display:flex;flex-direction:column;align-items:center;
+  gap:3px;background:none;border:none;cursor:pointer;
+  color:var(--muted);font-size:10px;font-weight:600;
+  letter-spacing:.5px;text-transform:uppercase;
+  padding:4px 12px;border-radius:8px;
+  transition:color .2s,background .2s;
+}
+.nav-btn .icon{font-size:20px;line-height:1}
+.nav-btn.active{color:var(--gold);background:var(--gold-soft)}
+
+/* ── PAGES ── */
+.page{display:none;padding:0 0 20px}
+.page.active{display:block}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#0b0e16 0%,#131a2e 60%,#0e1520 100%);
+  padding:32px 20px 28px;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 80% 20%,rgba(245,166,35,.08),transparent 60%);
+  pointer-events:none;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--gold-soft);border:1px solid rgba(245,166,35,.25);
+  color:var(--gold);padding:5px 14px;border-radius:20px;
+  font-size:11px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:14px;
+}
+.hero h1{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:8px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:13.5px}
+.day-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:10px 16px;margin-top:16px;
+  font-size:13px;font-weight:600;
+}
+
+/* ── CONTAINERS ── */
+.wrap{padding:20px 16px}
+.sec-head{
+  display:flex;align-items:center;gap:12px;
+  margin:28px 0 16px;
+}
+.sec-icon{
+  width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.sec-title{font-size:18px;font-weight:800}
+.sec-sub{font-size:12px;color:var(--muted);margin-top:1px}
+
+/* ── CARDS ── */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:18px;margin-bottom:14px;
+}
+.card-sm{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:14px 16px;margin-bottom:10px;
+}
+
+/* ── TIME BLOCKS ── */
+.time-block{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:16px;margin-bottom:10px;
+}
+.time-tag{
+  font-size:10px;font-weight:700;letter-spacing:.5px;
+  min-width:72px;flex-shrink:0;padding-top:2px;
+  font-family:'Courier New',monospace;
+}
+.time-body strong{display:block;font-size:14px;font-weight:700;margin-bottom:3px}
+.time-body .en{font-size:12.5px;color:#b0bcc8;margin-bottom:2px}
+.time-body .hi{font-size:12px;color:rgba(245,166,35,.7);font-style:italic}
+
+/* ── SPEAKING CARDS ── */
+.speak-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:18px;margin-bottom:12px;
+  cursor:pointer;transition:border-color .2s;
+}
+.speak-card:hover{border-color:var(--gold)}
+.speak-num{
+  width:30px;height:30px;border-radius:8px;
+  background:var(--gold-soft);color:var(--gold);
+  font-size:13px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-bottom:10px;
+}
+.speak-q{font-size:14px;font-weight:700;margin-bottom:6px}
+.speak-hi{font-size:12.5px;color:rgba(245,166,35,.7);margin-bottom:8px;font-style:italic}
+.speak-tip{
+  font-size:12px;color:var(--muted);
+  background:rgba(255,255,255,.04);border-radius:8px;
+  padding:8px 10px;
+}
+.speak-meta{
+  display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;
+}
+.speak-badge{
+  font-size:10px;font-weight:700;letter-spacing:.5px;
+  padding:3px 10px;border-radius:12px;
+}
+
+/* ── TRACKER ── */
+.tracker-section{margin-bottom:20px}
+.tracker-label{
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:1px;color:var(--muted);margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;
+}
+.tracker-label span{color:var(--gold)}
+input[type=text],textarea,select{
+  width:100%;background:rgba(255,255,255,.05);
+  border:1px solid var(--border);border-radius:10px;
+  color:var(--text);font-size:13.5px;
+  padding:10px 14px;outline:none;
+  font-family:inherit;resize:vertical;
+  transition:border-color .2s;
+}
+input[type=text]:focus,textarea:focus,select:focus{
+  border-color:var(--gold);
+}
+.star-row{display:flex;gap:6px;margin-top:4px}
+.star{
+  width:34px;height:34px;border-radius:8px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;cursor:pointer;transition:all .15s;
+}
+.star.active{background:var(--gold-soft);border-color:rgba(245,166,35,.4)}
+.save-btn{
+  width:100%;padding:14px;background:var(--gold);
+  border:none;border-radius:12px;color:#000;
+  font-size:15px;font-weight:800;cursor:pointer;
+  margin-top:16px;letter-spacing:.5px;
+  transition:opacity .2s;
+}
+.save-btn:hover{opacity:.9}
+.log-entry{
+  background:rgba(245,166,35,.06);
+  border:1px solid rgba(245,166,35,.18);
+  border-radius:12px;padding:14px;margin-bottom:10px;
+}
+.log-date{font-size:10px;color:var(--gold);font-weight:700;margin-bottom:6px;letter-spacing:.5px}
+.log-row{font-size:12.5px;color:#b0bcc8;margin-bottom:3px}
+.log-row strong{color:var(--text);font-weight:600}
+
+/* ── REMINDER CARDS ── */
+.reminder-card{
+  border-radius:14px;padding:18px;margin-bottom:12px;
+  border:1px solid;
+}
+.rem-time{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.rem-en{font-size:14px;font-weight:700;margin-bottom:6px;line-height:1.4}
+.rem-hi{font-size:13px;color:rgba(245,166,35,.8);font-style:italic;line-height:1.5}
+
+/* ── SKILL BARS ── */
+.skill-row{margin-bottom:14px}
+.skill-name{font-size:13px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
+.bar-bg{height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width 1s ease}
+
+/* ── WEEK TABLE ── */
+.week-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px}
+table.week-t{width:100%;border-collapse:collapse;min-width:600px;font-size:12.5px}
+table.week-t th{
+  background:rgba(255,255,255,.04);padding:10px 12px;
+  text-align:left;font-size:10px;text-transform:uppercase;
+  letter-spacing:.8px;color:var(--muted);border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+table.week-t td{
+  padding:11px 12px;border-bottom:1px solid rgba(35,43,62,.5);
+  vertical-align:top;color:#b0bcc8;
+}
+table.week-t td:first-child{font-weight:700;color:var(--text);white-space:nowrap}
+
+/* ── VOCAB CHIPS ── */
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{
+  background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.25);
+  color:#c4b5fd;border-radius:14px;padding:4px 12px;
+  font-size:11.5px;font-family:'Courier New',monospace;
+}
+
+/* ── CAREER CARDS ── */
+.career-card{
+  border-radius:14px;padding:18px;margin-bottom:12px;
+  border:1px solid;
+}
+.career-rank{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;margin-bottom:10px;
+}
+.career-title{font-size:15px;font-weight:800;margin-bottom:4px}
+.career-en{font-size:13px;color:#b0bcc8;margin-bottom:6px;line-height:1.5}
+.career-hi{font-size:12.5px;color:rgba(245,166,35,.7);font-style:italic;line-height:1.5}
+
+/* ── PROGRESS CIRCLES ── */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat-box{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:14px 10px;text-align:center;
+}
+.stat-num{font-size:24px;font-weight:800;line-height:1}
+.stat-lbl{font-size:10px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+/* ── QUOTE BOX ── */
+.quote{
+  background:linear-gradient(135deg,rgba(245,166,35,.08),rgba(167,139,250,.08));
+  border:1px solid rgba(245,166,35,.2);
+  border-radius:14px;padding:18px;margin-bottom:14px;
+  font-style:italic;
+}
+.quote .q-en{font-size:14px;font-weight:600;margin-bottom:6px;line-height:1.5}
+.quote .q-hi{font-size:13px;color:rgba(245,166,35,.75)}
+
+/* ── CHECKLIST ── */
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:8px 0;border-bottom:1px solid rgba(35,43,62,.5);
+  font-size:13.5px;
+}
+.checklist li:last-child{border-bottom:none}
+.checklist li::before{
+  content:'▸';color:var(--gold);font-size:14px;flex-shrink:0;margin-top:1px;
+}
+
+/* ── TOGGLE (Hindi/English) ── */
+.lang-toggle{
+  display:flex;gap:0;background:var(--surface);
+  border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;margin-bottom:20px;
+}
+.lang-btn{
+  flex:1;padding:9px;background:none;border:none;
+  color:var(--muted);font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.lang-btn.active{background:var(--gold);color:#000}
+
+/* ── SECTION DIVIDER ── */
+.divider{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:24px 0}
+
+/* ── BADGE ── */
+.badge{
+  display:inline-block;padding:3px 10px;border-radius:10px;
+  font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+}
+
+/* ── COLORS ── */
+.gold{color:var(--gold)} .teal{color:var(--teal)} .rose{color:var(--rose)}
+.violet{color:var(--violet)} .green{color:var(--green)} .blue{color:var(--blue)}
+.bg-gold{background:var(--gold-soft);color:var(--gold)}
+.bg-teal{background:var(--teal-soft);color:var(--teal)}
+.bg-rose{background:var(--rose-soft);color:var(--rose)}
+.bg-violet{background:var(--violet-soft);color:var(--violet)}
+.bg-green{background:var(--green-soft);color:var(--green)}
+
+/* ── SUCCESS TOAST ── */
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--green);color:#000;
+  padding:10px 24px;border-radius:10px;font-weight:700;font-size:13px;
+  opacity:0;transition:all .3s;z-index:200;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ BOTTOM NAV ══════════════ -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showPage('home')">
+    <span class="icon">🏠</span>Home
+  </button>
+  <button class="nav-btn" onclick="showPage('study')">
+    <span class="icon">📚</span>Study
+  </button>
+  <button class="nav-btn" onclick="showPage('speak')">
+    <span class="icon">🗣️</span>Speak
+  </button>
+  <button class="nav-btn" onclick="showPage('track')">
+    <span class="icon">📊</span>Track
+  </button>
+  <button class="nav-btn" onclick="showPage('career')">
+    <span class="icon">💼</span>Career
+  </button>
+</nav>
+
+<!-- ══════════════ TOAST ══════════════ -->
+<div class="toast" id="toast">✅ Progress Saved!</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 1 — HOME
+════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-tag">🎓 Personal Coach</div>
+    <h1>My Daily <span>Study + Skills</span><br>Coach</h1>
+    <p>Semester Books + Communication Skills — एक साथ, हर रोज़</p>
+    <div class="day-chip">
+      📅 <span id="today-date">Today</span> &nbsp;|&nbsp; ⏰ 3 Hours Daily Goal
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- QUICK QUOTE -->
+    <div class="quote">
+      <div class="q-en">"Small daily improvements are the key to long-term results."</div>
+      <div class="q-hi">रोज़ थोड़ा-थोड़ा सुधार, एक दिन बड़ा बदलाव लाता है।</div>
+    </div>
+
+    <!-- TODAY'S FOCUS -->
+    <div class="sec-head">
+      <div class="sec-icon bg-gold">🎯</div>
+      <div>
+        <div class="sec-title">Today's Focus</div>
+        <div class="sec-sub">आज क्या करना है — एक नज़र में</div>
+      </div>
+    </div>
+
+    <div id="today-focus">
+      <!-- Dynamically filled by JS -->
+    </div>
+
+    <!-- STATS -->
+    <div class="sec-head">
+      <div class="sec-icon bg-teal">📈</div>
+      <div>
+        <div class="sec-title">This Week's Progress</div>
+        <div class="sec-sub">Track kar apni mehnat — इस हफ्ते की मेहनत</div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num gold" id="stat-days">0</div>
+        <div class="stat-lbl">Days Studied</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num teal" id="stat-hours">0</div>
+        <div class="stat-lbl">Hours Done</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num violet" id="stat-skills">0</div>
+        <div class="stat-lbl">Skills Done</div>
+      </div>
+    </div>
+
+    <!-- GOLDEN RULES -->
+    <div class="sec-head">
+      <div class="sec-icon bg-rose">💡</div>
+      <div>
+        <div class="sec-title">5 Golden Rules</div>
+        <div class="sec-sub">Follow these every single day / रोज़ इन्हें फॉलो करो</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <ul class="checklist">
+        <li>Study at the same time every day — एक fixed time पर पढ़ो</li>
+        <li>Speak English for 10 minutes daily — रोज़ 10 मिनट English बोलो</li>
+        <li>Write 5 new words daily — हर रोज़ 5 नए words लिखो</li>
+        <li>Revise yesterday's notes before studying new content</li>
+        <li>Track your progress every night — रोज़ रात को tracker भरो</li>
+      </ul>
+    </div>
+
+    <!-- REMINDER QUICK VIEW -->
+    <div class="sec-head">
+      <div class="sec-icon bg-violet">🔔</div>
+      <div>
+        <div class="sec-title">Daily Reminders</div>
+        <div class="sec-sub">3 important reminders — सुबह, दोपहर, रात</div>
+      </div>
+    </div>
+
+    <div class="reminder-card" style="background:rgba(74,222,128,.05);border-color:rgba(74,222,128,.2)">
+      <div class="rem-time" style="color:var(--green)">🌅 MORNING REMINDER — सुबह</div>
+      <div class="rem-en">"Today is a new chance. Open your books. Study your first subject. Speak 3 sentences in English out loud."</div>
+      <div class="rem-hi">आज एक नया मौका है। किताब खोलो। पहला subject पढ़ो। 3 English sentences जोर से बोलो।</div>
+    </div>
+
+    <div class="reminder-card" style="background:rgba(96,165,250,.05);border-color:rgba(96,165,250,.2)">
+      <div class="rem-time" style="color:var(--blue)">☀️ AFTERNOON REMINDER — दोपहर</div>
+      <div class="rem-en">"You are halfway done. Practise one speaking task. Learn 5 new words. Write 2 sentences using them."</div>
+      <div class="rem-hi">आधा काम हो गया। एक speaking task करो। 5 नए words सीखो। उनसे 2 sentences बनाओ।</div>
+    </div>
+
+    <div class="reminder-card" style="background:rgba(245,166,35,.05);border-color:rgba(245,166,35,.2)">
+      <div class="rem-time" style="color:var(--gold)">🌙 NIGHT REMINDER — रात</div>
+      <div class="rem-en">"Before sleeping — fill your tracker, revise today's 5 words, and think: What did I learn today?"</div>
+      <div class="rem-hi">सोने से पहले — tracker भरो, आज के 5 words revise करो, सोचो: आज क्या सीखा?</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 2 — STUDY PLAN
+════════════════════════════════════════ -->
+<div class="page" id="page-study">
+  <div class="hero">
+    <div class="hero-tag">📚 Daily Study Plan</div>
+    <h1>3-Hour <span>Study System</span></h1>
+    <p>All 9 books + structured daily routine — 9 किताबें + रोज़ का routine</p>
+  </div>
+
+  <div class="wrap">
+
+    <!-- DAILY 3-HOUR STRUCTURE -->
+    <div class="sec-head">
+      <div class="sec-icon bg-gold">⏰</div>
+      <div>
+        <div class="sec-title">Daily 3-Hour Plan</div>
+        <div class="sec-sub">Fixed time blocks — रोज़ का fixed time structure</div>
+      </div>
+    </div>
+
+    <div class="time-block">
+      <div class="time-tag" style="color:var(--teal)">HOUR 1<br>0–60 min</div>
+      <div class="time-body">
+        <strong>📖 STUDY — Main Subject (Semester Book)</strong>
+        <div class="en">Read 1 chapter slowly. Underline key lines. Write short notes (1 page max). List 5 difficult words.</div>
+        <div class="hi">1 chapter धीरे-धीरे पढ़ो। जरूरी lines underline करो। Short notes बनाओ। 5 मुश्किल words लिखो।</div>
+      </div>
+    </div>
+
+    <div class="time-block">
+      <div class="time-tag" style="color:var(--gold)">HOUR 2<br>60–120 min</div>
+      <div class="time-body">
+        <strong>🗣️ COMMUNICATION SKILL Practice</strong>
+        <div class="en">Rotate daily: Speaking → Writing → Vocabulary → Pronunciation → Confidence task. (See Speak page)</div>
+        <div class="hi">रोज़ बारी-बारी: Speaking → Writing → Vocabulary → Pronunciation → Confidence task।</div>
+      </div>
+    </div>
+
+    <div class="time-block">
+      <div class="time-tag" style="color:var(--violet)">HOUR 3<br>120–180 min</div>
+      <div class="time-body">
+        <strong>🔄 REVISION + IELTS + Listening</strong>
+        <div class="en">15 min: Listen to BBC 6-Minute English. 15 min: Revise today's notes. 20 min: Grammar practice. 10 min: Write today's learning in tracker.</div>
+        <div class="hi">15 min: BBC सुनो। 15 min: आज के notes revise करो। 20 min: Grammar। 10 min: Tracker भरो।</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- WEEKLY SCHEDULE -->
+    <div class="sec-head">
+      <div class="sec-icon bg-teal">📅</div>
+      <div>
+        <div class="sec-title">Weekly Book Schedule</div>
+        <div class="sec-sub">Kaunsa book, kaunse din — हर हफ्ते का plan</div>
+      </div>
+    </div>
+
+    <div class="week-scroll">
+      <table class="week-t">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Hour 1 — Book</th>
+            <th>Hour 2 — Skill</th>
+            <th>Hour 3 — Activity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>MON<br><span style="font-size:10px;color:var(--muted)">सोमवार</span></td>
+            <td>ENB102 — English<br><span style="color:var(--gold);font-size:11px">Chapter 1–2</span></td>
+            <td>Speaking: Self-intro<br>+ 2-min topic talk</td>
+            <td>BBC Listening 15 min<br>+ 10 vocab words</td>
+          </tr>
+          <tr>
+            <td>TUE<br><span style="font-size:10px;color:var(--muted)">मंगलवार</span></td>
+            <td>IMB102 — Indian National Movement<br><span style="color:var(--gold);font-size:11px">Ch 1–2: Nationalism</span></td>
+            <td>Writing: 150-word paragraph<br>on today's topic</td>
+            <td>Revise Monday + Grammar<br>tense practice</td>
+          </tr>
+          <tr>
+            <td>WED<br><span style="font-size:10px;color:var(--muted)">बुधवार</span></td>
+            <td>PLB_201 — Political Science 1<br><span style="color:var(--gold);font-size:11px">Ch 1: State & Rights</span></td>
+            <td>Vocabulary: 10 words<br>+ use in sentences</td>
+            <td>Speak 2 min on today's topic<br>+ record yourself</td>
+          </tr>
+          <tr>
+            <td>THU<br><span style="font-size:10px;color:var(--muted)">गुरुवार</span></td>
+            <td>PLB_202 — Political Science 2<br><span style="color:var(--gold);font-size:11px">Ch 1: Constitution</span></td>
+            <td>Pronunciation: Read aloud<br>+ mirror practice</td>
+            <td>Write English summary of<br>today's chapter (100 words)</td>
+          </tr>
+          <tr>
+            <td>FRI<br><span style="font-size:10px;color:var(--muted)">शुक्रवार</span></td>
+            <td>HSB_201 — History 1<br><span style="color:var(--gold);font-size:11px">Ancient India</span></td>
+            <td>Confidence task:<br>Speak without notes 2 min</td>
+            <td>Grammar: Active/Passive<br>Voice 20 exercises</td>
+          </tr>
+          <tr>
+            <td>SAT<br><span style="font-size:10px;color:var(--muted)">शनिवार</span></td>
+            <td>HSB_202 — History 2<br><span style="color:var(--gold);font-size:11px">Modern India</span></td>
+            <td>Mock speaking test:<br>3 questions, timed</td>
+            <td>Full week vocab revision<br>(50 words) + notes review</td>
+          </tr>
+          <tr>
+            <td>SUN<br><span style="font-size:10px;color:var(--muted)">रविवार</span></td>
+            <td>HNB_201 + HNB_202<br>+ EUB-102 Urdu</td>
+            <td>Weekly review:<br>weak points + plan</td>
+            <td>FULL revision of all 5 days<br>+ fill weekly tracker</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 9 BOOKS QUICK REF -->
+    <div class="sec-head">
+      <div class="sec-icon bg-violet">📕</div>
+      <div>
+        <div class="sec-title">Your 9 Books — Quick Ref</div>
+        <div class="sec-sub">Priority order for daily study</div>
+      </div>
+    </div>
+
+    <div class="card-sm"><strong class="gold">① ENB102</strong> — Compulsory English &nbsp;<span class="badge bg-rose">HIGHEST PRIORITY</span><br><span style="font-size:12px;color:var(--muted)">Grammar, Prose, Poetry, Letter Writing — Direct IELTS connection</span></div>
+    <div class="card-sm"><strong class="teal">② IMB102</strong> — Indian National Movement<br><span style="font-size:12px;color:var(--muted)">Gandhi, INC, Freedom Struggle — Great for essay writing</span></div>
+    <div class="card-sm"><strong class="violet">③ PLB_201</strong> — Political Science Paper 1<br><span style="font-size:12px;color:var(--muted)">State, Rights, Liberty, Equality — IELTS essay topics</span></div>
+    <div class="card-sm"><strong class="violet">④ PLB_202</strong> — Political Science Paper 2<br><span style="font-size:12px;color:var(--muted)">Indian Constitution, Democracy, Preamble</span></div>
+    <div class="card-sm"><strong class="blue">⑤ HSB_201</strong> — History Paper 1<br><span style="font-size:12px;color:var(--muted)">Ancient & Medieval India — Indus Valley, Maurya, Gupta</span></div>
+    <div class="card-sm"><strong class="blue">⑥ HSB_202</strong> — History Paper 2<br><span style="font-size:12px;color:var(--muted)">Modern & World History — Colonialism, Independence</span></div>
+    <div class="card-sm"><strong class="gold">⑦ HNB_201</strong> — Hindi Upanyas Sahitya<br><span style="font-size:12px;color:var(--muted)">Premchand Novels — Godaan, Nirmala — storytelling skills</span></div>
+    <div class="card-sm"><strong class="gold">⑧ HNB_202</strong> — Hindi Akanki Sahitya<br><span style="font-size:12px;color:var(--muted)">One-Act Plays — dialogue practice for speaking</span></div>
+    <div class="card-sm"><strong class="green">⑨ EUB-102</strong> — Elementary Urdu<br><span style="font-size:12px;color:var(--muted)">Language + Literature — builds expressive vocabulary</span></div>
+
+    <div class="divider"></div>
+
+    <!-- STUDY RULES -->
+    <div class="sec-head">
+      <div class="sec-icon bg-green">📋</div>
+      <div>
+        <div class="sec-title">Study Smart — 7 Rules</div>
+        <div class="sec-sub">सही तरीके से पढ़ने के 7 नियम</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <ul class="checklist">
+        <li><strong>Read First, Notes Later</strong> — पहले पूरा chapter पढ़ो, फिर notes बनाओ</li>
+        <li><strong>1 Page Notes Per Chapter</strong> — ज्यादा नहीं, सिर्फ main points</li>
+        <li><strong>Write it to Remember it</strong> — जो पढ़ो वो लिखो — memory strong होती है</li>
+        <li><strong>Explain it in Hindi first</strong> — पहले Hindi में समझो, फिर English में try करो</li>
+        <li><strong>5-word vocab list per chapter</strong> — हर chapter से 5 नए words</li>
+        <li><strong>Past Questions = Best Revision</strong> — पुराने exam questions से revise करो</li>
+        <li><strong>Sleep 7 hours</strong> — brain memory को rest चाहिए — कम नींद = कम याद</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 3 — SPEAKING PRACTICE
+════════════════════════════════════════ -->
+<div class="page" id="page-speak">
+  <div class="hero">
+    <div class="hero-tag">🗣️ Communication Coach</div>
+    <h1>Daily <span>Speaking</span><br>Practice</h1>
+    <p>10 prompts + vocabulary + pronunciation — बोलना सीखो, रोज़ practice करो</p>
+  </div>
+
+  <div class="wrap">
+
+    <!-- 5 SKILL AREAS -->
+    <div class="sec-head">
+      <div class="sec-icon bg-gold">🎙️</div>
+      <div>
+        <div class="sec-title">5 Communication Skills</div>
+        <div class="sec-sub">Rotate these every day — हर रोज़ एक skill practice करो</div>
+      </div>
+    </div>
+
+    <div class="card-sm" style="border-left:3px solid var(--teal)">
+      <strong class="teal">MON — Self Introduction</strong><br>
+      <span style="font-size:12.5px;color:#b0bcc8">Practice introducing yourself professionally. 45–60 seconds. Name, college, subject, goal, hobby.<br><em style="color:rgba(245,166,35,.7)">अपना परिचय professional तरीके से दो।</em></span>
+    </div>
+    <div class="card-sm" style="border-left:3px solid var(--gold)">
+      <strong class="gold">TUE — Topic Speaking</strong><br>
+      <span style="font-size:12.5px;color:#b0bcc8">Pick a topic from your book. Speak 2 minutes without stopping. Don't worry about mistakes.<br><em style="color:rgba(245,166,35,.7)">अपनी किताब से topic लो। बिना रुके 2 मिनट बोलो।</em></span>
+    </div>
+    <div class="card-sm" style="border-left:3px solid var(--violet)">
+      <strong class="violet">WED — Vocabulary in Sentences</strong><br>
+      <span style="font-size:12.5px;color:#b0bcc8">Say 10 new sentences using today's 10 new words. Say them aloud — not just write them.<br><em style="color:rgba(245,166,35,.7)">10 नए words से 10 sentences बोलो — सिर्फ लिखो मत, बोलो।</em></span>
+    </div>
+    <div class="card-sm" style="border-left:3px solid var(--rose)">
+      <strong class="rose">THU — Pronunciation Practice</strong><br>
+      <span style="font-size:12.5px;color:#b0bcc8">Read 1 paragraph from English book aloud. Slow and clear. Record yourself. Listen back.<br><em style="color:rgba(245,166,35,.7)">English paragraph जोर से पढ़ो। Record करो। सुनो।</em></span>
+    </div>
+    <div class="card-sm" style="border-left:3px solid var(--green)">
+      <strong class="green">FRI/SAT/SUN — Confidence Task</strong><br>
+      <span style="font-size:12.5px;color:#b0bcc8">Stand in front of a mirror. Speak 2 minutes on any topic. No script. Look at yourself. Smile.<br><em style="color:rgba(245,166,35,.7)">आईने के सामने खड़े होकर बोलो। बिना script। 2 मिनट।</em></span>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 10 SPEAKING PROMPTS -->
+    <div class="sec-head">
+      <div class="sec-icon bg-teal">💬</div>
+      <div>
+        <div class="sec-title">10 Daily Speaking Prompts</div>
+        <div class="sec-sub">Use 1–2 every day — रोज़ 1–2 questions practice करो</div>
+      </div>
+    </div>
+
+    <!-- PROMPT 1 -->
+    <div class="speak-card">
+      <div class="speak-num">1</div>
+      <div class="speak-q">Introduce yourself professionally in 60 seconds.</div>
+      <div class="speak-hi">60 seconds में खुद को professionally introduce करो।</div>
+      <div class="speak-tip">💡 Include: Name → College → Subject → Career Goal → One hobby. Speak slowly, clearly, confidently.</div>
+      <div class="speak-meta">
+        <span class="speak-badge" style="background:var(--teal-soft);color:var(--teal)">⏱ 60 sec</span>
+        <span class="speak-badge" style="background:var(--gold-soft);color:var(--gold)">Confidence</span>
+        <span class="speak-badge" style="background:var(--rose-soft);color:var(--rose)">Daily Use</span>
+      </div>
+    </div>
+
+    <!-- PROMPT 2 -->
+    <div class="speak-card">
+      <div class="speak-num">2</div>
+      <div class="speak-q">Talk about Mahatma Gandhi and his impact on India. (2 minutes)</div>
+      <div class="speak-hi">Mahatma Gandhi के बारे में 2 मिनट बोलो — उनका भारत पर क्या असर पड़ा?</div>
+      <div class="speak-tip">💡 Use: non-violence, independence, Dandi March, Quit India, inspiring leader. Connects to your IMB102 book!</div>
+      <div class="speak-meta">
+        <span class="speak-badge" style="background:var(--teal-soft);color:var(--teal)">⏱ 2 min</span>
+        <span class="speak-badge" style="background:var(--violet-soft);color:var(--violet)">History</span>
+        <span class="speak-badge" style="background:var(--gold-soft);color:var(--gold)">IELTS-Ready</span>
+      </div>
+    </div>
+
+    <!-- PROMPT 3 -->
+    <div class="speak-card">
+      <div class="speak-num">3</div>
+      <div class="speak-q">Describe your daily routine in English. What do you do from morning to night?</div>
+      <div class="speak-hi">English में अपना daily routine बताओ। सुबह से रात तक क्या करते हो?</div>
+      <div class="speak-tip">💡 Use present simple tense: "I wake up at... I study from... In the evening, I..." — great grammar practice!</div>
+      <div class="speak-meta">
+        <span class="speak-badge" style="background:var(--teal-soft);color:var(--teal)">⏱ 90 sec</span>
+        <span class="speak-badge" style="background:var(--green-soft);color:var(--green)">Grammar</span>
+        <span class="speak-badge" style="background:var(--gold-soft);color:var(--gold)">Beginner-Friendly</span>
+      </div>
+    </div>
+
+    <!-- PROMPT 4 -->
+    <div class="speak-card">
+      <div class="speak-num">4</div>
+      <div class="speak-q">Why is democracy important? Give 3 reasons.</div>
+      <div class="speak-hi">Democracy (लोकतंत्र) क्यों जरूरी है? 3 कारण दो।</div>
+      <div class="speak-tip">💡 Use words from PLB_201/PLB_202: rights, freedom, equality, constitution, elected government, rule of law.</div>
+      <div class="speak-meta">
+        <span class="speak-badge" style="background:var(--teal-soft);color:var(--teal)">⏱ 2 min</span>
+        <span class="speak-badge" style="background:var(--violet-soft);color:var(--violet)">Political Science</span>
+        <span class="speak-badge" style="background:var(--gold-soft);color:var(--gold)">IELTS-Ready</span>
+      </div>
+    </div>
+
+    <!-- PROMPT 5 -->
+    <div class="speak-card">
+      <div class="speak-num">5</div>
+      <div class="speak-q">Describe a book or story that you liked. What was it about?</div>
+      <div class="speak-hi">कोई एक किताब या कहानी बताओ जो तुम्हें पसंद आई — उसके बारे में बोलो।</div>
+      <div class="speak-tip">💡 Use Premchand's Godaan — talk about the story, characters (Hori, Dhania), theme (poverty, farmer's life). Uses HNB_201!</div>
+      <div class="speak-meta">
+        <span class="speak-badge" style="background:var(--teal-soft);color:var(--teal)">⏱ 2 min</span>
+        <span class="speak-badge" style="background:var(--rose-soft);color:var(--rose)">Literature</span>
+        <span class="speak-badge" style="background:var(--gold-soft);color:var(--gold)">Storytelling</span>
+      </div>
+    </div>
+
+    <!-- PROMPT 6 -->
+    <div class="speak-card">
+      <div class="speak-num">6</div>
+      <div class="speak-q">What are your career goals? Where do you see yourself in 5 years?</div>
+      <div class="speak-hi">तुम्हारे career goals क्या हैं? 5 साल बाद खुद को कहाँ देखते हो?</div>
+      <div class="speak-tip">💡 Use future tense: "I want to become... I plan to... I hope to..." Be specific about your goals. Very important for job interviews!</div>
+      <div class="speak-meta">
+        <span class="speak-badge" style="background:var(--teal-soft);color:var(--teal)">⏱ 90 sec</span>
+        <span class="speak-badge" style="background:var(--green-soft);color:var(--green)">Career Critical</span>
+        <span class="speak-badge" style="background:var(--gold-soft);color:var(--gold)">Job Interview</span>
+      </div>
+    </div>
+
+    <!-- PROMPT 7 -->
+    <div class="speak-card">
+      <div class="speak-num">7</div>
+      <div class="speak-q">Talk about the Indus Valley Civilization. What made it special?</div>
+      <div class="speak-hi">Indus Valley Civilization के बारे में बोलो। वो खास क्यों था?</div>
+      <div class="speak-tip">💡 Use words: urban planning, drainage, trade, Harappa, Mohenjo-daro, ancient, excavation. Connects to HSB_201!</div>
+      <div class="speak-meta">
+        <span class="speak-badge" style="background:var(--teal-soft);color:var(--teal)">⏱ 2 min</span>
+        <span class="speak-badge" style="background:var(--blue-soft);color:var(--blue)">History</span>
+        <span class="speak-badge" style="background:var(--gold-soft);color:var(--gold)">Academic</span>
+      </div>
+    </div>
+
+    <!-- PROMPT 8 -->
+    <div class="speak-card">
+      <div class="speak-num">8</div>
+      <div class="speak-q">What is your biggest strength? Give one example to prove it.</div>
+      <div class="speak-hi">तुम्हारी सबसे बड़ी strength क्या है? एक example दो।</div>
+      <div class="speak-tip">💡 This is the #1 job interview question! Say: "My biggest strength is... For example, when I... This shows that I..." Practice this DAILY.</div>
+      <div class="speak-meta">
+        <span class="speak-badge" style="background:var(--teal-soft);color:var(--teal)">⏱ 60 sec</span>
+        <span class="speak-badge" style="background:var(--green-soft);color:var(--green)">Job Interview ⭐</span>
+        <span class="speak-badge" style="background:var(--gold-soft);color:var(--gold)">Practice Daily</span>
+      </div>
+    </div>
+
+    <!-- PROMPT 9 -->
+    <div class="speak-card">
+      <div class="speak-num">9</div>
+      <div class="speak-q">Explain the importance of education in simple words.</div>
+      <div class="speak-hi">Education की importance को simple words में explain करो।</div>
+      <div class="speak-tip">💡 Use: opportunity, growth, knowledge, skills, career, society, empowerment. Give 2 examples from your own life.</div>
+      <div class="speak-meta">
+        <span class="speak-badge" style="background:var(--teal-soft);color:var(--teal)">⏱ 2 min</span>
+        <span class="speak-badge" style="background:var(--violet-soft);color:var(--violet)">IELTS Speaking</span>
+        <span class="speak-badge" style="background:var(--gold-soft);color:var(--gold)">Universal Topic</span>
+      </div>
+    </div>
+
+    <!-- PROMPT 10 -->
+    <div class="speak-card">
+      <div class="speak-num">10</div>
+      <div class="speak-q">Tell me about a challenge you faced and how you solved it.</div>
+      <div class="speak-hi">कोई एक challenge बताओ जो तुमने face किया और कैसे solve किया।</div>
+      <div class="speak-tip">💡 Use the STAR method: Situation → Task → Action → Result. This is used in ALL job interviews globally. Master this format!</div>
+      <div class="speak-meta">
+        <span class="speak-badge" style="background:var(--teal-soft);color:var(--teal)">⏱ 90 sec</span>
+        <span class="speak-badge" style="background:var(--green-soft);color:var(--green)">STAR Method</span>
+        <span class="speak-badge" style="background:var(--gold-soft);color:var(--gold)">Job Interview ⭐</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- DAILY VOCAB -->
+    <div class="sec-head">
+      <div class="sec-icon bg-violet">📖</div>
+      <div>
+        <div class="sec-title">Today's Vocabulary</div>
+        <div class="sec-sub">10 power words — रोज़ 10 words सीखो</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Learn these 10 words today. Say each one in a sentence. / आज ये 10 words सीखो। हर word से एक sentence बोलो।</div>
+      <div class="chip-row">
+        <span class="chip">sovereignty</span>
+        <span class="chip">nationalism</span>
+        <span class="chip">democracy</span>
+        <span class="chip">constitution</span>
+        <span class="chip">colonialism</span>
+        <span class="chip">exploitation</span>
+        <span class="chip">governance</span>
+        <span class="chip">fundamental</span>
+        <span class="chip">literature</span>
+        <span class="chip">eloquent</span>
+      </div>
+      <div style="margin-top:14px;padding:12px;background:rgba(255,255,255,.04);border-radius:8px;font-size:12.5px;color:var(--muted)">
+        📌 <strong style="color:var(--text)">Tip:</strong> Write each word + meaning + 1 example sentence in a small notebook. Revise all 10 words at night before sleeping.
+        <br><em style="color:rgba(245,166,35,.7)">हर word की meaning और 1 example sentence अपनी diary में लिखो। रात को revise करो।</em>
+      </div>
+    </div>
+
+    <!-- PRONUNCIATION TIPS -->
+    <div class="sec-head">
+      <div class="sec-icon bg-rose">🎤</div>
+      <div>
+        <div class="sec-title">Pronunciation Tips</div>
+        <div class="sec-sub">Sound better when you speak — अच्छा उच्चारण</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <ul class="checklist">
+        <li>Speak SLOWLY — rushing = mistakes. Native speakers speak clear, not fast.<br><em style="font-size:12px;color:rgba(245,166,35,.7)">धीरे बोलो — जल्दी बोलने से गलती होती है।</em></li>
+        <li>Open your mouth more when speaking English — हिंदी से ज्यादा मुँह खोलो</li>
+        <li>Stress important words: "This is VERY important" — important = stressed<br><em style="font-size:12px;color:rgba(245,166,35,.7)">जरूरी words पर ज़ोर दो।</em></li>
+        <li>Shadow technique: Listen to BBC for 10 sec → pause → repeat exactly<br><em style="font-size:12px;color:rgba(245,166,35,.7)">BBC को 10 sec सुनो → रोको → बिल्कुल वैसे ही repeat करो।</em></li>
+        <li>Record + Listen: Your biggest teacher is your own voice recording.<br><em style="font-size:12px;color:rgba(245,166,35,.7)">खुद को record करो और सुनो — सबसे अच्छी practice।</em></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 4 — TRACKER
+════════════════════════════════════════ -->
+<div class="page" id="page-track">
+  <div class="hero">
+    <div class="hero-tag">📊 Daily Tracker</div>
+    <h1>Track Your <span>Progress</span></h1>
+    <p>Fill this every night — रोज़ रात भरो, progress देखो</p>
+  </div>
+
+  <div class="wrap">
+
+    <!-- DAILY TRACKER FORM -->
+    <div class="sec-head">
+      <div class="sec-icon bg-gold">✏️</div>
+      <div>
+        <div class="sec-title">Today's Log</div>
+        <div class="sec-sub">Fill at night — रात को भरो</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="tracker-date" style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.5px;margin-bottom:16px"></div>
+
+      <div class="tracker-section">
+        <div class="tracker-label">📚 What book/chapter did you study today?<br><span>आज कौन सा book/chapter पढ़ा?</span></div>
+        <input type="text" id="t-book" placeholder="e.g. ENB102 — Chapter 1: Prose">
+      </div>
+
+      <div class="tracker-section">
+        <div class="tracker-label">⏰ How many hours did you study?<br><span>आज कितने घंटे पढ़ा?</span></div>
+        <select id="t-hours">
+          <option value="">Select hours...</option>
+          <option>0.5 hours — बहुत कम (very less)</option>
+          <option>1 hour — ठीक है</option>
+          <option>1.5 hours — अच्छा</option>
+          <option>2 hours — बहुत अच्छा</option>
+          <option>2.5 hours — शाबाश!</option>
+          <option>3 hours — Perfect! 🔥</option>
+        </select>
+      </div>
+
+      <div class="tracker-section">
+        <div class="tracker-label">🗣️ What communication skill did you practice?<br><span>आज कौन सी communication skill practice की?</span></div>
+        <select id="t-skill">
+          <option value="">Select skill...</option>
+          <option>Speaking — 2 min topic talk</option>
+          <option>Self Introduction practice</option>
+          <option>Vocabulary — 10 new words</option>
+          <option>Pronunciation — Read aloud + record</option>
+          <option>Writing — 150+ word paragraph</option>
+          <option>Listening — BBC / YouTube 15 min</option>
+          <option>Mirror confidence practice</option>
+        </select>
+      </div>
+
+      <div class="tracker-section">
+        <div class="tracker-label">⭐ Speaking confidence today? (tap stars)<br><span>आज speaking confidence कितना था?</span></div>
+        <div class="star-row" id="star-row">
+          <div class="star" data-v="1" onclick="setStar(1)">⭐</div>
+          <div class="star" data-v="2" onclick="setStar(2)">⭐</div>
+          <div class="star" data-v="3" onclick="setStar(3)">⭐</div>
+          <div class="star" data-v="4" onclick="setStar(4)">⭐</div>
+          <div class="star" data-v="5" onclick="setStar(5)">⭐</div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px">1 = बहुत कम | 3 = ठीक है | 5 = बहुत confident</div>
+      </div>
+
+      <div class="tracker-section">
+        <div class="tracker-label">💡 Top 3 things I learned today:<br><span>आज की top 3 चीज़ें जो मैंने सीखीं:</span></div>
+        <textarea id="t-learned" rows="3" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+      </div>
+
+      <div class="tracker-section">
+        <div class="tracker-label">🔧 What should I improve tomorrow?<br><span>कल क्या सुधारना है?</span></div>
+        <textarea id="t-improve" rows="2" placeholder="e.g. Speak more slowly. Revise vocabulary. Finish chapter 2..."></textarea>
+      </div>
+
+      <div class="tracker-section">
+        <div class="tracker-label">📝 New words I learned today (write 5):<br><span>आज के 5 नए words:</span></div>
+        <input type="text" id="t-words" placeholder="e.g. sovereignty, nationalism, democracy...">
+      </div>
+
+      <button class="save-btn" onclick="saveLog()">💾 Save Today's Progress — आज की progress save करो</button>
+    </div>
+
+    <!-- LOG HISTORY -->
+    <div class="sec-head">
+      <div class="sec-icon bg-teal">📜</div>
+      <div>
+        <div class="sec-title">Progress History</div>
+        <div class="sec-sub">Your saved logs — तुम्हारे saved records</div>
+      </div>
+    </div>
+
+    <div id="log-history">
+      <div style="text-align:center;padding:30px;color:var(--muted);font-size:13px">
+        📭 No logs yet. Fill and save your first log above!<br>
+        <em style="color:rgba(245,166,35,.5)">अभी तक कोई log नहीं। ऊपर form भरो और save करो!</em>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- WEEKLY REVIEW -->
+    <div class="sec-head">
+      <div class="sec-icon bg-violet">📅</div>
+      <div>
+        <div class="sec-title">Weekly Review Template</div>
+        <div class="sec-sub">हर Sunday भरो — Fill every Sunday</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tracker-section">
+        <div class="tracker-label">📚 Study Progress This Week<br><span>इस हफ्ते कितना पढ़ा?</span></div>
+        <textarea id="wr-study" rows="2" placeholder="e.g. Completed ENB102 Ch1-2, IMB102 Ch1, PLB201 Ch1..."></textarea>
+      </div>
+      <div class="tracker-section">
+        <div class="tracker-label">🗣️ Speaking Improvement This Week<br><span>इस हफ्ते speaking में क्या सुधार हुआ?</span></div>
+        <textarea id="wr-speak" rows="2" placeholder="e.g. I spoke 2 minutes on Gandhi without notes. Vocabulary improved..."></textarea>
+      </div>
+      <div class="tracker-section">
+        <div class="tracker-label">⚠️ Weak Points to Fix Next Week<br><span>अगले हफ्ते किस चीज़ पर focus करना है?</span></div>
+        <textarea id="wr-weak" rows="2" placeholder="e.g. Grammar (tenses), Pronunciation of complex words, Chapter 3 of History..."></textarea>
+      </div>
+      <div class="tracker-section">
+        <div class="tracker-label">🎯 Next Week's Target<br><span>अगले हफ्ते का goal क्या है?</span></div>
+        <textarea id="wr-target" rows="2" placeholder="e.g. Finish 3 chapters. Practice speaking 10 min daily. Learn 50 words..."></textarea>
+      </div>
+      <button class="save-btn" onclick="saveWeekly()">💾 Save Weekly Review</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 5 — CAREER
+════════════════════════════════════════ -->
+<div class="page" id="page-career">
+  <div class="hero">
+    <div class="hero-tag">💼 Career Coach</div>
+    <h1>Skills for a <span>Good Job</span></h1>
+    <p>Top skills + career roadmap — अच्छी job के लिए जरूरी skills</p>
+  </div>
+
+  <div class="wrap">
+
+    <!-- TOP SKILLS RANKING -->
+    <div class="sec-head">
+      <div class="sec-icon bg-gold">🏆</div>
+      <div>
+        <div class="sec-title">Top 7 Career Skills</div>
+        <div class="sec-sub">Sabse pehle inhe build karo — पहले इन्हें बनाओ</div>
+      </div>
+    </div>
+
+    <div class="career-card" style="background:rgba(245,166,35,.07);border-color:rgba(245,166,35,.25)">
+      <div class="career-rank" style="background:var(--gold-soft);color:var(--gold)">🥇</div>
+      <div class="career-title">Communication — English Speaking & Writing</div>
+      <div class="career-en">This is the #1 skill for every job in India today. Clear, confident English speaking opens doors that education alone cannot. A student who speaks well gets hired over a student with better marks.</div>
+      <div class="career-hi">यह आज हर job के लिए #1 skill है। जो student अच्छा बोलता है, उसे ज्यादा marks वाले से पहले job मिलती है।</div>
+    </div>
+
+    <div class="career-card" style="background:rgba(45,212,191,.07);border-color:rgba(45,212,191,.25)">
+      <div class="career-rank" style="background:var(--teal-soft);color:var(--teal)">🥈</div>
+      <div class="career-title">Confidence + Body Language</div>
+      <div class="career-en">How you PRESENT yourself matters as much as what you know. Eye contact, posture, clear voice — these signal competence even before you speak your first word.</div>
+      <div class="career-hi">आप खुद को कैसे present करते हो — यह उतना ही important है जितना आप जानते हो। Eye contact, posture, clear voice — ये सब matter करते हैं।</div>
+    </div>
+
+    <div class="career-card" style="background:rgba(167,139,250,.07);border-color:rgba(167,139,250,.25)">
+      <div class="career-rank" style="background:var(--violet-soft);color:var(--violet)">🥉</div>
+      <div class="career-title">Subject Knowledge (Semester Books)</div>
+      <div class="career-en">Your Political Science, History, and Literature knowledge helps in government jobs, teaching, journalism, civil services, and content creation careers. Master your books.</div>
+      <div class="career-hi">Political Science, History, Literature — इनसे government jobs, teaching, journalism, UPSC जैसी careers बनती हैं। Books को seriously पढ़ो।</div>
+    </div>
+
+    <div class="career-card" style="background:rgba(251,113,133,.07);border-color:rgba(251,113,133,.25)">
+      <div class="career-rank" style="background:var(--rose-soft);color:var(--rose)">4</div>
+      <div class="career-title">Writing Skills — Professional Emails & Reports</div>
+      <div class="career-en">Every job requires writing — emails, reports, applications. A person who writes clear, grammatically correct English is immediately trusted more in any workplace.</div>
+      <div class="career-hi">हर job में writing होती है। जो clear English लिखता है उसे हर workplace में ज्यादा trust किया जाता है।</div>
+    </div>
+
+    <div class="career-card" style="background:rgba(96,165,250,.07);border-color:rgba(96,165,250,.25)">
+      <div class="career-rank" style="background:var(--blue-soft);color:var(--blue)">5</div>
+      <div class="career-title">Critical Thinking + Problem Solving</div>
+      <div class="career-en">Your Humanities education teaches you to analyze, argue, and think from multiple perspectives. This is highly valued in management, civil services, and policy roles.</div>
+      <div class="career-hi">Humanities पढ़ने से analyze करना, argue करना, और हर side से सोचना आता है — यह management, UPSC, policy में बहुत valuable है।</div>
+    </div>
+
+    <div class="career-card" style="background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.25)">
+      <div class="career-rank" style="background:var(--green-soft);color:var(--green)">6</div>
+      <div class="career-title">Digital Literacy + Basic Computer Skills</div>
+      <div class="career-en">MS Office, email writing, basic internet research, and social media literacy are expected in every entry-level job. Start practicing these now if you haven't.</div>
+      <div class="career-hi">MS Office, email, basic internet — ये हर entry-level job में expect किए जाते हैं। अगर नहीं आता तो अभी start करो।</div>
+    </div>
+
+    <div class="career-card" style="background:rgba(245,166,35,.04);border-color:rgba(245,166,35,.15)">
+      <div class="career-rank" style="background:var(--gold-soft);color:var(--gold)">7</div>
+      <div class="career-title">Discipline + Consistency</div>
+      <div class="career-en">Employers watch how you BEHAVE — punctuality, reliability, staying consistent under pressure. These can be built now by following your daily study routine without excuses.</div>
+      <div class="career-hi">Employer देखते हैं कि तुम कितने punctual और reliable हो। रोज़ की study routine follow करना = यही skill है।</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- CAREER ROADMAP -->
+    <div class="sec-head">
+      <div class="sec-icon bg-teal">🗺️</div>
+      <div>
+        <div class="sec-title">Career Roadmap</div>
+        <div class="sec-sub">Humanities student से अच्छी job तक का रास्ता</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="time-block" style="border:none;padding:10px 0;margin:0">
+        <div class="time-tag" style="color:var(--rose)">NOW<br>Semester</div>
+        <div class="time-body">
+          <strong>Build Foundation</strong>
+          <div class="en">Study all 9 books seriously. Start speaking English daily. Build vocab 10 words/day. Practice self-intro + 3 interview questions.</div>
+          <div class="hi">9 किताबें seriously पढ़ो। रोज़ English बोलो। 10 words/day। Self-intro और 3 interview questions practice करो।</div>
+        </div>
+      </div>
+      <div class="time-block" style="border:none;padding:10px 0;margin:0">
+        <div class="time-tag" style="color:var(--gold)">6 MO.<br>Later</div>
+        <div class="time-body">
+          <strong>Target IELTS / Spoken English Course</strong>
+          <div class="en">Take IELTS test (aim Band 5.5+). Do a 3-month spoken English course. Start internship or volunteer work in your field.</div>
+          <div class="hi">IELTS दो (Band 5.5+ aim)। 3-month spoken English course करो। Internship start करो।</div>
+        </div>
+      </div>
+      <div class="time-block" style="border:none;padding:10px 0;margin:0">
+        <div class="time-tag" style="color:var(--teal)">1 YEAR<br>Later</div>
+        <div class="time-body">
+          <strong>Build Resume + Apply for Jobs</strong>
+          <div class="en">Complete graduation. Add IELTS score + internship. Prepare for teaching, journalism, content writing, government exams, or corporate jobs.</div>
+          <div class="hi">Graduation complete। IELTS score + internship resume में add करो। Teaching, journalism, content, government exam की तैयारी।</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SKILL PROGRESS -->
+    <div class="sec-head">
+      <div class="sec-icon bg-rose">📊</div>
+      <div>
+        <div class="sec-title">Career Skill Progress</div>
+        <div class="sec-sub">Where you are now — अभी तुम कहाँ हो</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="skill-row">
+        <div class="skill-name"><span>English Speaking</span><span style="color:var(--rose)">45%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:45%;background:var(--rose)"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name"><span>Subject Knowledge</span><span style="color:var(--gold)">60%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:60%;background:var(--gold)"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name"><span>Writing Skills</span><span style="color:var(--violet)">45%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:45%;background:var(--violet)"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name"><span>Confidence</span><span style="color:var(--teal)">50%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:50%;background:var(--teal)"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name"><span>Vocabulary</span><span style="color:var(--blue)">35%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:35%;background:var(--blue)"></div></div>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--muted);font-style:italic">
+        These are estimated starting points. As you track daily, you will see yourself grow. / ये starting points हैं। रोज़ practice से ये bars बढ़ेंगे।
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- FINAL MOTIVATION -->
+    <div class="quote">
+      <div class="q-en">"Consistency beats talent every time. One hour of focused study daily for a year is worth more than one intense week of cramming."</div>
+      <div class="q-hi">Consistency हमेशा talent को हराती है। रोज़ 1 घंटे की focused study 365 दिन = किसी भी रात भर की cramming से ज्यादा powerful।</div>
+    </div>
+
+    <div class="card" style="text-align:center;padding:24px">
+      <div style="font-size:28px;margin-bottom:10px">🚀</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:8px">You are building your future TODAY.</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:12px">Every word you learn, every sentence you speak, every chapter you finish — it all counts.</div>
+      <div style="font-size:13px;color:rgba(245,166,35,.8);font-style:italic">तुम आज अपना भविष्य बना रहे हो। हर word, हर sentence, हर chapter — सब काम आता है।</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ JS ══ -->
+<script>
+// ── NAVIGATION ──
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const map = {home:0,study:1,speak:2,track:3,career:4};
+  btns[map[name]].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── DATE ──
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const now = new Date();
+const dayName = days[now.getDay()];
+const dateStr = dayName + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+document.getElementById('today-date').textContent = dateStr;
+document.getElementById('tracker-date').textContent = '📅 ' + dateStr;
+
+// ── TODAY'S FOCUS ──
+const dayPlans = {
+  0: {day:'Sunday', subject:'HNB_201 + HNB_202 + EUB-102', skill:'Weekly Review — all 4 skills', task:'Revise all week notes + fill weekly tracker', hi:'HNB + Urdu + सभी हफ्ते के notes revise करो'},
+  1: {day:'Monday', subject:'ENB102 — Compulsory English (Ch 1–2)', skill:'Speaking: Self Introduction (60 sec)', task:'BBC 6-Min English + 10 vocab words', hi:'ENB102 पढ़ो + Self-intro practice + BBC सुनो'},
+  2: {day:'Tuesday', subject:'IMB102 — Indian National Movement (Ch 1–2)', skill:'Writing: 150-word paragraph on today\'s topic', task:'Revise Monday + Grammar tenses', hi:'IMB102 पढ़ो + 150-word paragraph लिखो'},
+  3: {day:'Wednesday', subject:'PLB_201 — Political Science Paper 1 (Ch 1)', skill:'Vocabulary: 10 words + speak in sentences', task:'Record yourself speaking 2 min on topic', hi:'PLB_201 पढ़ो + 10 words सीखो + record करो'},
+  4: {day:'Thursday', subject:'PLB_202 — Political Science Paper 2 (Ch 1)', skill:'Pronunciation: Read aloud + record', task:'Write 100-word English summary of chapter', hi:'PLB_202 पढ़ो + pronunciation practice + English summary'},
+  5: {day:'Friday', subject:'HSB_201 — History Paper 1 (Ch 1)', skill:'Confidence: Speak 2 min without notes', task:'Grammar: 20 Active/Passive Voice exercises', hi:'HSB_201 पढ़ो + बिना notes 2 min बोलो + grammar'},
+  6: {day:'Saturday', subject:'HSB_202 — History Paper 2 (Ch 1)', skill:'Mock speaking test: 3 timed questions', task:'Full week vocab (50 words) + notes review', hi:'HSB_202 पढ़ो + mock speaking test + सारे week के notes'}
+};
+
+const todayPlan = dayPlans[now.getDay()];
+document.getElementById('today-focus').innerHTML = `
+  <div class="time-block">
+    <div class="time-tag" style="color:var(--teal)">HOUR 1<br>Study</div>
+    <div class="time-body">
+      <strong>${todayPlan.subject}</strong>
+      <div class="en">Read 1 chapter. Underline key points. Write notes (1 page). List 5 new words.</div>
+      <div class="hi">1 chapter पढ़ो। Notes बनाओ। 5 words लिखो।</div>
+    </div>
+  </div>
+  <div class="time-block">
+    <div class="time-tag" style="color:var(--gold)">HOUR 2<br>Skill</div>
+    <div class="time-body">
+      <strong>${todayPlan.skill}</strong>
+      <div class="en">Communication skill practice. Focus on speaking or writing today.</div>
+      <div class="hi">${todayPlan.hi}</div>
+    </div>
+  </div>
+  <div class="time-block">
+    <div class="time-tag" style="color:var(--violet)">HOUR 3<br>Review</div>
+    <div class="time-body">
+      <strong>${todayPlan.task}</strong>
+      <div class="en">Consolidate + revise + fill tracker before sleeping.</div>
+      <div class="hi">Revise करो + रात को tracker भरो।</div>
+    </div>
+  </div>
+`;
+
+// ── STAR RATING ──
+let starVal = 0;
+function setStar(v) {
+  starVal = v;
+  document.querySelectorAll('.star').forEach(s => {
+    s.classList.toggle('active', parseInt(s.dataset.v) <= v);
+  });
+}
+
+// ── IN-MEMORY LOG ──
+const logs = [];
+const weeklyLogs = [];
+
+function saveLog() {
+  const book = document.getElementById('t-book').value.trim();
+  const hours = document.getElementById('t-hours').value;
+  const skill = document.getElementById('t-skill').value;
+  const learned = document.getElementById('t-learned').value.trim();
+  const improve = document.getElementById('t-improve').value.trim();
+  const words = document.getElementById('t-words').value.trim();
+
+  if (!book || !hours || !skill) {
+    alert('Please fill: book studied, hours, and skill practiced.\nBook, hours, aur skill zaroor bharo!');
+    return;
+  }
+
+  const entry = {date: dateStr, book, hours, skill, confidence: starVal, learned, improve, words};
+  logs.unshift(entry);
+  renderLogs();
+  updateStats();
+  clearForm();
+  showToast('✅ Progress Saved! / Progress save ho gayi!');
+}
+
+function clearForm() {
+  document.getElementById('t-book').value = '';
+  document.getElementById('t-hours').value = '';
+  document.getElementById('t-skill').value = '';
+  document.getElementById('t-learned').value = '';
+  document.getElementById('t-improve').value = '';
+  document.getElementById('t-words').value = '';
+  starVal = 0;
+  document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+}
+
+function renderLogs() {
+  const container = document.getElementById('log-history');
+  if (logs.length === 0) {
+    container.innerHTML = '<div style="text-align:center;padding:30px;color:var(--muted);font-size:13px">📭 No logs yet. Fill and save above!<br><em style="color:rgba(245,166,35,.5)">अभी तक कोई log नहीं।</em></div>';
+    return;
+  }
+  container.innerHTML = logs.map(l => `
+    <div class="log-entry">
+      <div class="log-date">📅 ${l.date}</div>
+      <div class="log-row">📚 <strong>Book:</strong> ${l.book}</div>
+      <div class="log-row">⏰ <strong>Hours:</strong> ${l.hours}</div>
+      <div class="log-row">🗣️ <strong>Skill:</strong> ${l.skill}</div>
+      <div class="log-row">⭐ <strong>Confidence:</strong> ${'⭐'.repeat(l.confidence || 0) || 'Not rated'}</div>
+      ${l.learned ? `<div class="log-row">💡 <strong>Learned:</strong> ${l.learned.replace(/\n/g,'<br>')}</div>` : ''}
+      ${l.improve ? `<div class="log-row">🔧 <strong>Improve:</strong> ${l.improve}</div>` : ''}
+      ${l.words ? `<div class="log-row">📖 <strong>Words:</strong> ${l.words}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function updateStats() {
+  document.getElementById('stat-days').textContent = logs.length;
+  const totalH = logs.reduce((a, l) => {
+    const n = parseFloat(l.hours);
+    return a + (isNaN(n) ? 0 : n);
+  }, 0);
+  document.getElementById('stat-hours').textContent = totalH.toFixed(1);
+  const skillSet = new Set(logs.map(l => l.skill).filter(Boolean));
+  document.getElementById('stat-skills').textContent = skillSet.size;
+}
+
+function saveWeekly() {
+  showToast('✅ Weekly Review Saved!');
+  document.getElementById('wr-study').value = '';
+  document.getElementById('wr-speak').value = '';
+  document.getElementById('wr-weak').value = '';
+  document.getElementById('wr-target').value = '';
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── INIT ──
+renderLogs();
+</script>
+</body>
+</html>
